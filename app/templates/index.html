@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Фонетический разбор слова{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Русский язык · разбор по ТЗ</p>
+    <h1>Фонетический разбор<br><span class="gradient">с транскрипцией и счётом звуков</span></h1>
+    <p class="lead">
+      Введите слово — получите транскрипцию, количество букв и звуков,
+      деление на слоги и характеристику каждого звука.
+    </p>
+  </section>
+
+  <div class="home-grid">
+    <section class="card analyze-card">
+      <h2>Разобрать слово</h2>
+
+      {% if error %}
+        <div class="alert alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if user or allow_anonymous %}
+        <form method="post" action="/analyze" class="stack" autocomplete="off"
+              data-analyze-form data-has-result="{{ '1' if result else '0' }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+          <label class="field">
+            <span class="field-label">Слово</span>
+            <input
+              class="input input-lg"
+              type="text"
+              name="word"
+              value="{{ word }}"
+              placeholder="например, молоко"
+              maxlength="{{ max_word_length }}"
+              required
+              {% if not result %}autofocus{% endif %}
+              spellcheck="false"
+              data-word-input
+            >
+          </label>
+          <p class="hint">
+            Только русские буквы, без пробелов и дефисов. Буква «ё» сохраняется:
+            <code>ёлка</code> и <code>елка</code> — разные слова.
+          </p>
+
+          <div class="stress-block" data-stress-block hidden>
+            <span class="field-label">Ударение</span>
+            <p class="hint" id="stress-hint" aria-live="polite"></p>
+            <div class="stress-options" id="stress-options">
+              {% for option in stress_options %}
+                <label class="stress-option">
+                  <input
+                    type="radio"
+                    name="stress"
+                    value="{{ option.vowel_index }}"
+                    required
+                    {{ 'checked' if stress_selected == option.vowel_index else '' }}
+                  >
+                  <span>{{ option.text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" type="submit">Разобрать</button>
+        </form>
+      {% else %}
+        <div class="empty-state">
+          <p>Разбор доступен зарегистрированным пользователям — так сохраняется история и работает учёт.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="/login?next=/">Войти</a>
+            <a class="btn" href="/register">Создать аккаунт</a>
+          </div>
+        </div>
+      {% endif %}
+    </section>
+
+    <aside class="card card-soft">
+      <h3>Что показывает разбор</h3>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-icon">[ ]</span>
+          <div><b>Транскрипция</b><br>как слово звучит, а не пишется</div>
+        </li>
+        <li>
+          <span class="feature-icon">а</span>
+          <div><b>Буквы и звуки</b><br>точный счёт: ь и ъ звуками не считаются</div>
+        </li>
+        <li>
+          <span class="feature-icon">’</span>
+          <div><b>Характеристика</b><br>звонкость, глухость, твёрдость, мягкость</div>
+        </li>
+      </ul>
+      <p class="hint">
+        Если в слове несколько гласных, выберите ударный слог —
+        от него зависит транскрипция.
+      </p>
+    </aside>
+  </div>
+
+  {% if result %}
+    {% include "_result.html" %}
+  {% endif %}
+
+  {% if history %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Последние разборы</h2>
+        <a class="link" href="/history">Все разборы →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Слово</th><th>Транскрипция</th><th>Когда</th></tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+              <tr>
+                <td>{{ item.word }}</td>
+                <td class="mono">{{ item.transcription }}</td>
+                <td class="muted">{{ item.created_at|dt }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

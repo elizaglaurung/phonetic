@@ -1,0 +1,51 @@
+{% extends "admin/layout.html" %}
+{% from "_macros.html" import pager %}
+{% block admin_title %}Журнал разборов{% endblock %}
+
+{% block admin_content %}
+  <section class="card">
+    <div class="toolbar">
+      <form method="get" action="/admin/requests" class="search-form">
+        <input class="input" type="search" name="q" value="{{ q }}" placeholder="Слово или email пользователя">
+        <button class="btn" type="submit">Найти</button>
+        {% if q %}<a class="link" href="/admin/requests">Сбросить</a>{% endif %}
+      </form>
+      <span class="muted">Найдено: {{ total }}</span>
+    </div>
+
+    {% if items %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Слово</th>
+              <th>Транскрипция</th>
+              <th>Пользователь</th>
+              <th>IP</th>
+              <th>Когда</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in items %}
+              <tr>
+                <td class="mono muted">{{ r.id }}</td>
+                <td>{{ r.word }}</td>
+                <td class="mono">{{ r.transcription }}</td>
+                <td class="muted">{{ r.user_email or 'гость' }}</td>
+                <td class="mono muted">{{ r.ip or '—' }}</td>
+                <td class="muted">{{ r.created_at|dt }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {{ pager(page, pages, "/admin/requests", q) }}
+    {% else %}
+      <div class="empty-state">
+        <p>{% if q %}По запросу «{{ q }}» ничего не найдено.{% else %}Журнал пока пуст.{% endif %}</p>
+        {% if q %}<a class="btn" href="/admin/requests">Сбросить поиск</a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

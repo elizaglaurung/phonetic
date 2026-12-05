@@ -1,0 +1,75 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}Обзор{% endblock %}
+
+{% block admin_content %}
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ stats.users_total }}</span>
+      <span class="stat-label">всего пользователей</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats.users_active }}</span>
+      <span class="stat-label">активных</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats.requests_total }}</span>
+      <span class="stat-label">разборов за всё время</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats.requests_today }}</span>
+      <span class="stat-label">разборов сегодня</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <section class="card">
+      <div class="card-head">
+        <h2>Новые пользователи</h2>
+        <a class="link" href="/admin/users">Все →</a>
+      </div>
+      {% if recent_users %}
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Имя</th><th>Email</th><th>Регистрация</th></tr></thead>
+            <tbody>
+              {% for u in recent_users %}
+                <tr>
+                  <td>{{ u.name }}</td>
+                  <td class="muted">{{ u.email }}</td>
+                  <td class="muted">{{ u.created_at|dt }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">Пользователей пока нет.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Последние разборы</h2>
+        <a class="link" href="/admin/requests">Журнал →</a>
+      </div>
+      {% if recent_requests %}
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Слово</th><th>Транскрипция</th><th>Кто</th></tr></thead>
+            <tbody>
+              {% for r in recent_requests %}
+                <tr>
+                  <td>{{ r.word }}</td>
+                  <td class="mono">{{ r.transcription }}</td>
+                  <td class="muted">{{ r.user_email or 'гость' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">Разборов пока нет.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

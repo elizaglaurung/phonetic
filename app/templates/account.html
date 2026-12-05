@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Аккаунт{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">Личный кабинет</p>
+      <h1>{{ user.name }}</h1>
+    </div>
+    <a class="btn" href="/history">Мои разборы</a>
+  </section>
+
+  {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <div class="two-col">
+    <section class="card">
+      <h2>Профиль</h2>
+      <dl class="details">
+        <dt>Имя</dt><dd>{{ user.name }}</dd>
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Роль</dt>
+        <dd>
+          {% if user.role == 'admin' %}
+            <span class="badge badge-admin">администратор</span>
+          {% else %}
+            <span class="badge">пользователь</span>
+          {% endif %}
+        </dd>
+        <dt>Регистрация</dt><dd>{{ user.created_at|dt }}</dd>
+        <dt>Последний вход</dt><dd>{{ user.last_login_at|dt }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Смена пароля</h2>
+      <form method="post" action="/account/password" class="stack">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+        <label class="field">
+          <span class="field-label">Текущий пароль</span>
+          <input class="input" type="password" name="current_password" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Новый пароль</span>
+          <input class="input" type="password" name="new_password" minlength="8" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Новый пароль ещё раз</span>
+          <input class="input" type="password" name="new_password2" minlength="8" required>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Сохранить пароль</button>
+      </form>
+    </section>
+  </div>
+{% endblock %}

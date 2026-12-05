@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <section class="card auth-card">
+      <h1>Вход в аккаунт</h1>
+      <p class="muted">Войдите, чтобы сохранять разборы в истории.</p>
+
+      {% if error %}
+        <div class="alert alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/login" class="stack">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input class="input" type="email" name="email" value="{{ email }}" required autofocus>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Пароль</span>
+          <input class="input" type="password" name="password" required>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Войти</button>
+      </form>
+
+      <p class="auth-alt">Нет аккаунта? <a class="link" href="/register">Зарегистрироваться</a></p>
+    </section>
+  </div>
+{% endblock %}

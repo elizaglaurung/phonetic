@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="Фонетический разбор русского слова: транскрипция, слоги, ударение и характеристика звуков.">
+  <title>{% block title %}Фонетический разбор{% endblock %} — {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ф</span>
+        <span class="brand-text">Фоно<b>Сайт</b></span>
+      </a>
+
+      {% set path = request.url.path %}
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav-link {{ 'is-active' if path == '/' else '' }}" href="/">Разбор</a>
+        {% if user %}
+          <a class="nav-link {{ 'is-active' if path == '/history' else '' }}" href="/history">Мои разборы</a>
+          {% if user.role == 'admin' %}
+            <a class="nav-link {{ 'is-active' if path.startswith('/admin') else '' }}" href="/admin">Админка</a>
+          {% endif %}
+          <a class="user-chip" href="/account" title="Аккаунт">{{ user.name }}</a>
+          <form method="post" action="/logout" class="inline-form">
+            <input type="hidden" name="csrf" value="{{ csrf_token }}">
+            <button type="submit" class="link-button">Выйти</button>
+          </form>
+        {% else %}
+          <a class="nav-link {{ 'is-active' if path == '/login' else '' }}" href="/login">Войти</a>
+          <a class="btn btn-primary btn-sm" href="/register">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% if flash %}
+      <div class="flash-stack">
+        {% for category, message in flash %}
+          <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© {{ current_year }} {{ app_name }}</span>
+      <span class="muted">Учебный проект: фонетический разбор русского языка</span>
+    </div>
+  </footer>
+</body>
+</html>

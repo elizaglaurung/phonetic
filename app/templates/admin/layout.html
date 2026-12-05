@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Админка{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">Администрирование</p>
+      <h1>{% block admin_title %}Панель управления{% endblock %}</h1>
+    </div>
+    {% block admin_actions %}{% endblock %}
+  </section>
+
+  <nav class="tabs" aria-label="Разделы админки">
+    <a class="tab {{ 'is-active' if request.url.path == '/admin' else '' }}" href="/admin">Обзор</a>
+    <a class="tab {{ 'is-active' if request.url.path.startswith('/admin/users') else '' }}" href="/admin/users">Пользователи</a>
+    <a class="tab {{ 'is-active' if request.url.path == '/admin/requests' else '' }}" href="/admin/requests">Журнал разборов</a>
+  </nav>
+
+  {% block admin_content %}{% endblock %}
+{% endblock %}

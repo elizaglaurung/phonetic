@@ -1,0 +1,70 @@
+<section class="card result-card" aria-live="polite">
+  <div class="result-head">
+    <div>
+      <span class="label">Слово</span>
+      <div class="result-word">{{ result.word }}</div>
+    </div>
+    <div>
+      <span class="label">Транскрипция</span>
+      <div class="result-transcription">{{ result.transcription }}</div>
+    </div>
+  </div>
+
+  <div class="result-counters">
+    <div class="counter">
+      <span class="counter-value">{{ result.letters_count }}</span>
+      <span class="counter-label">Количество букв</span>
+    </div>
+    <div class="counter">
+      <span class="counter-value">{{ result.sounds_count }}</span>
+      <span class="counter-label">Количество звуков</span>
+    </div>
+    <div class="counter counter-stress">
+      <span class="counter-value">{{ result.stress_syllable + 1 }}</span>
+      <span class="counter-label">Ударный слог</span>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <span class="label">Слоги и ударение</span>
+    <div class="syllables">
+      {% for syllable in result.syllables %}
+        <span class="syllable {{ 'is-stressed' if loop.index0 == result.stress_syllable else '' }}">
+          {{ syllable.text }}
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="result-section">
+    <span class="label">Звуки по буквам</span>
+    <div class="table-wrap">
+      <table class="table sounds-table">
+        <thead>
+          <tr>
+            <th>Буква</th>
+            <th>Звук</th>
+            <th>Звуков</th>
+            <th>Описание</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in result.sounds %}
+            <tr class="{{ 'is-stressed' if row.stressed else '' }}">
+              <td class="mono letter">{{ row.letter }}</td>
+              <td class="mono sound">{{ row.display }}</td>
+              <td class="sound-count">{{ row.count }}</td>
+              <td>{{ row.description }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="hint result-legend">
+    «’» — мягкость согласного. «—» — буква не обозначает звука (ь, ъ)
+    или не произносится (например, «т» в «лестнице»). Такие буквы
+    не входят в количество звуков.
+  </p>
+</section>

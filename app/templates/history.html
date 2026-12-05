@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Мои разборы{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">История</p>
+      <h1>Мои разборы</h1>
+      <p class="muted">Всего: {{ total }}</p>
+    </div>
+  </section>
+
+  {% if items %}
+    <section class="card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Слово</th><th>Транскрипция</th><th>Когда</th></tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              <tr>
+                <td>{{ item.word }}</td>
+                <td class="mono">{{ item.transcription }}</td>
+                <td class="muted">{{ item.created_at|dt }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% from "_macros.html" import pager %}
+      {{ pager(page, pages, "/history") }}
+    </section>
+  {% else %}
+    <section class="card empty-state">
+      <p>Пока нет ни одного разбора.</p>
+      <a class="btn btn-primary" href="/">Разобрать первое слово</a>
+    </section>
+  {% endif %}
+{% endblock %}

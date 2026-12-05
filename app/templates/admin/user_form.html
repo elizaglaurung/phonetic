@@ -1,0 +1,66 @@
+{% extends "admin/layout.html" %}
+{% block admin_title %}{{ 'Новый пользователь' if is_new else 'Пользователь #' ~ target.id }}{% endblock %}
+
+{% block admin_actions %}
+  <a class="btn" href="/admin/users">← К списку</a>
+{% endblock %}
+
+{% block admin_content %}
+  <section class="card form-card">
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ form_action }}" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+      <div class="form-row">
+        <label class="field">
+          <span class="field-label">Имя</span>
+          <input class="input" type="text" name="name" value="{{ target.name if target else '' }}" maxlength="60" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input class="input" type="email" name="email" value="{{ target.email if target else '' }}" required>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="field">
+          <span class="field-label">Роль</span>
+          <select class="input" name="role">
+            <option value="user" {{ 'selected' if not target or target.role == 'user' else '' }}>Пользователь</option>
+            <option value="admin" {{ 'selected' if target and target.role == 'admin' else '' }}>Администратор</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">
+            Пароль
+            {% if not is_new %}<span class="hint-inline">(оставьте пустым, чтобы не менять)</span>{% endif %}
+          </span>
+          <input class="input" type="password" name="password" minlength="8"
+                 {% if is_new %}required{% endif %} autocomplete="new-password">
+        </label>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="is_active" {{ 'checked' if not target or target.is_active else '' }}>
+        <span>Активен (может входить на сайт)</span>
+      </label>
+
+      {% if not is_new %}
+        <dl class="details details-compact">
+          <dt>Создан</dt><dd>{{ target.created_at|dt }}</dd>
+          <dt>Последний вход</dt><dd>{{ target.last_login_at|dt }}</dd>
+        </dl>
+      {% endif %}
+
+      <div class="button-row">
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <a class="btn" href="/admin/users">Отмена</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

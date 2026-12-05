@@ -1,0 +1,17 @@
+{% macro pager(page, pages, endpoint, q="") -%}
+  {% if pages > 1 %}
+    <nav class="pager" aria-label="Постраничная навигация">
+      {% if page > 1 %}
+        <a class="pager-link" href="{{ endpoint }}?page={{ page - 1 }}{% if q %}&q={{ q|urlencode }}{% endif %}">← Назад</a>
+      {% else %}
+        <span class="pager-link is-disabled">← Назад</span>
+      {% endif %}
+      <span class="pager-status">Страница {{ page }} из {{ pages }}</span>
+      {% if page < pages %}
+        <a class="pager-link" href="{{ endpoint }}?page={{ page + 1 }}{% if q %}&q={{ q|urlencode }}{% endif %}">Вперёд →</a>
+      {% else %}
+        <span class="pager-link is-disabled">Вперёд →</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+{%- endmacro %}

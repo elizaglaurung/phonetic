@@ -33,8 +33,8 @@ body {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(900px 380px at 10% -10%, #dff3e4 0%, transparent 62%),
-    radial-gradient(760px 360px at 96% 0%, #d7f2ec 0%, transparent 58%),
+    radial-gradient(900px 380px at 10% -10%, #440bc0 0%, transparent 62%),
+    radial-gradient(760px 360px at 96% 0%, #049119 0%, transparent 58%),
     var(--bg);
   color: var(--ink);
   font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
